@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pierre Manouan, développeur Angular en formation</title>
+  <meta name="claude:search" content="Portfolio d'un développeur Angular en formation, qui apprend Java et COBOL. Une aquarelle du Pont-Neuf de Toulouse se peint pendant l'introduction, puis viennent un projet livré, trois projets en chantier illustrés, le parcours, les compétences et l'écriture, jusqu'à une aquarelle du pont Adolphe à Luxembourg.">
+  <meta name="description" content="Portfolio de Pierre Manouan : développeur Angular en formation à Toulouse, en route vers Java et COBOL. Recherche une alternance pour septembre 2027.">
+  <meta name="theme-color" content="#FAF7F1">
+
+  <!-- Open Graph : ce que LinkedIn lit pour fabriquer la carte de partage -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://pierre679717.github.io/">
+  <meta property="og:title" content="Pierre Manouan, développeur Angular en formation">
+  <meta property="og:description" content="Angular aujourd'hui, Java et COBOL ensuite. Recherche une alternance pour septembre 2027.">
+  <meta property="og:image" content="https://pierre679717.github.io/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Décidé avant l'affichage, pour que la page ne clignote pas avant l'introduction.
+    // Pas d'introduction si le visiteur a demandé moins d'animations ou vise une section précise.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) {
+      document.documentElement.classList.add("intro-on");
+      // Sécurité : quoi qu'il arrive, la page s'affiche au bout de 9 secondes.
+      setTimeout(() => document.documentElement.classList.remove("intro-on"), 9000);
+    }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#projet">Aller au contenu</a>
+
+<nav class="nav" aria-label="Navigation principale">
+  <a class="nav-name" href="#top">Pierre Manouan</a>
+  <a href="#projet">Projets</a>
+  <a href="#parcours">Parcours</a>
+  <a href="#competences">Compétences</a>
+  <a href="#ecriture">Écriture</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ============ ACCUEIL ============ -->
+<header class="hero" id="top">
+  <!-- Introduction : les phrases passent à la place du titre pendant que l'aquarelle se peint -->
+  <div class="intro" id="intro">
+    <p id="introLine" aria-hidden="true"></p>
+    <button type="button" id="introSkip">Passer l'introduction</button>
+  </div>
+  <div class="hero-text">
+    <h1>Pierre Manouan</h1>
+    <div>
+      <p>Développeur Angular en formation à Toulouse. J'apprends Java et COBOL pour travailler un jour sur les systèmes des banques, au Luxembourg.</p>
+      <p><a href="#contact">Je cherche une alternance pour septembre 2027</a></p>
+    </div>
+  </div>
+  <img class="painting" id="painting" src="assets/img/pont-neuf.webp" width="2200" height="1100" alt="Aquarelle du Pont-Neuf de Toulouse, en brique, au-dessus de la Garonne">
+</header>
+
+<main>
+  <!-- ============ PROJET LIVRÉ ============ -->
+  <section id="projet" class="wrap project">
+    <div class="project-head">
+      <h2>Vite &amp; Gourmand</h2>
+      <p>Le site d'un traiteur bordelais fictif, mon projet de formation chez Studi. On choisit un menu, on le commande, on suit la livraison. L'équipe gère les commandes, les menus et les avis dans son propre espace.</p>
+    </div>
+    <figure class="desktop">
+      <a href="https://vite-gourmand-production.up.railway.app"><img src="assets/img/vite-gourmand-menus.webp" width="1380" height="864" alt="Page des menus de Vite &amp; Gourmand : filtres par prix et par thème à gauche, cartes des menus à droite"></a>
+      <figcaption>La page des menus. <a href="https://vite-gourmand-production.up.railway.app">Ouvrir le site</a> ou <a href="https://github.com/Pierre679717/Vite-Gourmand">lire le code</a>.</figcaption>
+    </figure>
+    <figure class="phone">
+      <img src="assets/img/vite-gourmand-mobile.webp" width="485" height="992" loading="lazy" alt="Fiche du Menu de Noël sur un téléphone">
+    </figure>
+    <div class="price">
+      <h3>Un prix calculé au centime</h3>
+      <p class="price-line">Pour <output id="guestsLabel" for="guests">8</output> convives, le Menu de Noël coûte <output id="price" for="guests">600 €</output>.</p>
+      <label for="guests">Changez le nombre de convives</label>
+      <input type="range" id="guests" min="8" max="24" value="8">
+      <p id="discountLabel" class="note">À partir de 13 convives, le prix baisse de 10 %.</p>
+      <p>Le serveur refait ce calcul à chaque commande, en centimes entiers. Le navigateur ne peut donc pas modifier le total.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Front-end</dt><dd>Angular 22, signaux, SCSS</dd></div>
+      <div><dt>Back-end</dt><dd>Node.js, Express, API REST, JWT</dd></div>
+      <div><dt>Données</dt><dd>MySQL (15 tables) et MongoDB</dd></div>
+      <div><dt>Tests</dt><dd>796 tests automatisés</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ EN CHANTIER ============ -->
+  <section id="chantier" class="wrap">
+    <div class="section-head">
+      <h2>En chantier</h2>
+      <p>Trois projets démarrés, pas encore fonctionnels. Les dépôts sont publics et disent où j'en suis.</p>
+    </div>
+    <div class="works">
+      <article class="lead-work">
+        <img src="assets/img/bankbridge.webp" width="1500" height="1000" loading="lazy" alt="Aquarelle : la façade d'une banque et ses cinq colonnes">
+        <h3><a href="https://github.com/Pierre679717/BANKBRIDGE">BankBridge, un pont entre COBOL et Java</a></h3>
+        <p>Un petit système bancaire en COBOL, relié à une API REST en Java. Le COBOL s'enseigne peu en France et la relève manque : je veux construire un pont que d'autres pourront étudier.</p>
+        <p class="note">La structure du dépôt et la feuille de route sont prêtes. Ensuite, les programmes COBOL.</p>
+      </article>
+      <article>
+        <img src="assets/img/author-graph.webp" width="1200" height="800" loading="lazy" alt="Aquarelle : des taches de couleur reliées par des traits d'encre">
+        <h3><a href="https://github.com/Pierre679717/author-graph-api">Author Graph, de Kafka à Sartre en passant par Camus</a></h3>
+        <p class="note">Une API en Java qui cherche les chemins d'influence entre écrivains. L'application Spring Boot démarre. Ensuite, la base PostgreSQL.</p>
+      </article>
+      <article>
+        <img src="assets/img/cofocus.webp" width="1200" height="800" loading="lazy" alt="Aquarelle : une tasse de café fumante">
+        <h3><a href="https://github.com/Pierre679717/Cofocus">CoFocus, réserver sa place au café</a></h3>
+        <p class="note">Le site d'un café-coworking fictif, avec un plan de salle interactif. Les maquettes sont faites. Ensuite, le projet Angular.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PARCOURS ============ -->
+  <section id="parcours" class="wrap">
+    <div class="section-head">
+      <h2>Parcours</h2>
+      <p>Du front-end d'aujourd'hui aux systèmes qui font tourner les banques depuis des décennies.</p>
+    </div>
+    <ol class="path">
+      <li><span>En cours</span><h3>Angular</h3><p>Graduate Développeur Angular chez Studi, titre Développeur web et web mobile (RNCP 37674, niveau 5). Projet rendu en novembre 2026, examens attendus au printemps 2027.</p></li>
+      <li><span>Débuté</span><h3>Java</h3><p>Les bases du langage, puis Spring Boot et les API REST. J'applique dans Author Graph et BankBridge.</p></li>
+      <li><span>Débuté</span><h3>COBOL</h3><p>Pratique avec GnuCOBOL sous Linux et cours IBM sur Coursera. JCL, DB2 et CICS viennent après.</p></li>
+      <li><span>Septembre 2027</span><h3>Alternance</h3><p>Dans une entreprise qui travaille pour la banque, en France ou au Luxembourg, avec un bachelor orienté Java.</p></li>
+    </ol>
+    <h3 class="path-title">Et déjà</h3>
+    <ul class="path path-past">
+      <li><span>En parallèle</span><h4>Responsable d'équipe</h4><p>Chez McDonald's, à temps partiel. J'encadre une équipe pendant le service, et ce travail finance mes études.</p></li>
+      <li><span>2024 à 2026</span><h4>Ynov Toulouse</h4><p>Deux années suivies en Bachelor Digital et IA, avant de me concentrer sur le développement.</p></li>
+    </ul>
+  </section>
+
+  <!-- ============ COMPÉTENCES ============ -->
+  <section id="competences" class="wrap">
+    <div class="section-head"><h2>Compétences</h2></div>
+    <div class="skills">
+      <p class="skills-main">J'ai livré un projet avec Angular, TypeScript, SCSS, Node.js, Express, MySQL, MongoDB et Git, tests automatisés compris.</p>
+      <div><h3>J'apprends</h3><p>Java, Spring Boot, PostgreSQL, Docker, COBOL et Linux.</p></div>
+      <div><h3>Je vise</h3><p>JCL, DB2, VSAM, CICS et z/OS.</p></div>
+      <div><h3>Je parle</h3><p>Français de naissance, anglais entre A2 et B1. Je débute en allemand.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ ÉCRITURE ============ -->
+  <section id="ecriture" class="wrap writing">
+    <img src="assets/img/plume.webp" width="1000" height="1250" loading="lazy" alt="Aquarelle : une plume bleue qui trace un trait d'encre">
+    <div>
+      <h2 class="sr-only">Écriture</h2>
+      <blockquote>Un programme s'écrit comme un livre : division par division, jusqu'à ce que la machine, ou le lecteur, comprenne.</blockquote>
+      <p>J'écris aussi <cite>Introspection d'une vie</cite>, un projet autobiographique au long cours. Je lis Jung, Nietzsche, Borges et Jules Verne.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="hero-text">
+      <h2>Un poste, un projet, une conversation ?</h2>
+      <div>
+        <p>Je cherche une alternance pour septembre 2027. Écrivez-moi, je vous envoie mon CV.</p>
+        <p><a href="mailto:anoman.manouan@gmail.com">anoman.manouan@gmail.com</a></p>
+        <p><a href="https://www.linkedin.com/in/pierre-manouan-748566329/">LinkedIn</a> &nbsp; <a href="https://github.com/Pierre679717">GitHub</a></p>
+        <!-- CV : pose le fichier dans assets/cv-pierre-manouan.pdf, puis retire ces marques de commentaire
+        <p><a href="assets/cv-pierre-manouan.pdf" download>Télécharger mon CV</a></p>
+        -->
+      </div>
+    </div>
+    <img class="painting" src="assets/img/pont-adolphe.webp" width="2200" height="1000" loading="lazy" alt="Aquarelle du pont Adolphe à Luxembourg, au-dessus des arbres de la vallée">
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Pierre Manouan, 2026. En haut de la page, le Pont-Neuf de Toulouse. En bas, le pont Adolphe à Luxembourg.</p>
+  <button type="button" id="introReplay">Revoir l'introduction</button>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+/* Portfolio de Pierre Manouan
+   1. Polices et couleurs  2. Base  3. Navigation  4. Accueil et introduction  5. Projet livré
+   6. Chantier  7. Parcours  8. Compétences  9. Écriture  10. Contact  11. Petits écrans */
+
+/* ---------- 1. Polices (hébergées avec le site) et couleurs de l'aquarelle ---------- */
+@font-face{font-family:"Newsreader";src:url("../assets/fonts/newsreader.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Hanken";src:url("../assets/fonts/hanken-grotesk.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --paper:#FAF7F1;      /* la même teinte que le papier des images */
+  --ink:#1F2630;
+  --soft:#59606B;
+  --line:#D9D3C7;
+  --water:#2C5578;      /* la Garonne */
+  --brick:#A8482F;      /* le Pont-Neuf */
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Hanken","Segoe UI",sans-serif;
+}
+/* Part de l'aquarelle déjà peinte, de 0 à 1. @property permet au CSS d'animer ce nombre. */
+@property --paint{syntax:"<number>";inherits:false;initial-value:1}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-color:var(--brick);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+a:hover{color:var(--brick)}
+:focus-visible{outline:2px solid var(--water);outline-offset:4px}
+h1,h2,h3,blockquote,.price-line,.skills-main{font-family:var(--serif);font-weight:380;font-optical-sizing:auto;letter-spacing:-.022em}
+h1{white-space:nowrap;font-size:clamp(3.4rem,8.6vw,8.4rem);line-height:.92;letter-spacing:-.04em}
+h2{font-size:clamp(2.5rem,5vw,4.3rem);line-height:1.02;letter-spacing:-.032em;text-wrap:balance}
+h3{font-size:1.75rem;line-height:1.18;text-wrap:balance}
+h3 a{text-decoration:none}
+h3 a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:var(--brick)}
+.wrap{width:min(1280px,100% - clamp(2.5rem,8vw,7rem));margin-inline:auto}
+main>.wrap{padding-top:clamp(6rem,11vw,10rem)}
+.note{color:var(--soft)}
+.section-head{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem 5rem;align-items:end;margin-bottom:clamp(2.2rem,4.5vw,4rem)}
+.section-head p{max-width:34em}
+.skip-link{position:absolute;left:1rem;top:-6rem;z-index:9;background:var(--ink);color:var(--paper);padding:.7rem 1rem}
+.skip-link:focus{top:1rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- 3. Navigation ---------- */
+.nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:0 2.2rem;align-items:center;padding:1.3rem clamp(1.25rem,4vw,3.5rem);transition:opacity .9s}
+.nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{text-decoration:underline;text-decoration-color:var(--brick)}
+.nav-name{font:500 1.3rem var(--serif);letter-spacing:-.015em;margin-right:auto}
+
+/* ---------- 4. Accueil : le texte sur le papier, l'aquarelle en dessous ---------- */
+.hero{position:relative;min-height:max(100svh,620px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-text{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:end;padding:0 clamp(1.25rem,4vw,3.5rem);transition:opacity 1s}
+.hero .hero-text{align-items:start;padding-top:6.5rem;margin-bottom:auto}
+.hero-text div p{font-size:1.18rem;line-height:1.5;max-width:27em}
+.hero-text div p+p{margin-top:.8rem}
+.hero-text div a{font-weight:600}
+.painting{width:100%;min-height:360px;object-fit:cover;object-position:50% 100%;
+  -webkit-mask-image:linear-gradient(97deg,#000 calc(var(--paint)*135% - 35%),#0000 calc(var(--paint)*135%));
+  mask-image:linear-gradient(97deg,#000 calc(var(--paint)*135% - 35%),#0000 calc(var(--paint)*135%))}
+.hero .painting{position:absolute;left:0;bottom:0;height:min(82%,62vw)}
+.intro{display:none}
+.intro-on{overflow:hidden}
+.intro-on .nav,.intro-on .hero .hero-text{opacity:0}
+.intro-on .painting{--paint:0;transition:--paint 1.25s linear}
+.intro-on .intro{display:block;position:absolute;inset:0;z-index:4;padding:6.5rem clamp(1.25rem,4vw,3.5rem) 0}
+.intro p{font:380 clamp(3.4rem,8.6vw,8.4rem)/.92 var(--serif);letter-spacing:-.04em;opacity:0;transition:opacity .35s}
+.intro p.show{opacity:1}
+.intro button{position:absolute;right:clamp(1.25rem,4vw,3.5rem);top:1.3rem}
+button{min-height:44px;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:1.5px;text-underline-offset:.22em;cursor:pointer}
+
+/* ---------- 5. Projet livré : une double page de magazine ---------- */
+.project{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2rem,4vw,3.8rem) 2rem;align-items:start}
+.project-head{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:1rem 5rem;align-items:end}
+.desktop{grid-column:1/10}
+.desktop img{width:100%;border-radius:6px;outline:1px solid var(--line)}
+figcaption{margin-top:.8rem;color:var(--soft)}
+figcaption a{color:var(--ink)}
+.phone{grid-column:10/13;align-self:end}
+.phone img{width:100%;border-radius:20px;outline:1px solid var(--line)}
+.price{grid-column:1/8}
+.price h3{color:var(--brick)}
+.price-line{font-size:clamp(2rem,3.7vw,3.2rem);line-height:1.12;margin:.8rem 0 1.4rem;text-wrap:balance;font-variant-numeric:tabular-nums;min-height:2.24em}
+.price-line output{white-space:nowrap;border-bottom:2px solid var(--brick)}
+.price label{font-weight:600}
+.price p:last-child{margin-top:1rem;max-width:36em}
+input[type=range]{display:block;width:100%;height:44px;accent-color:var(--water);cursor:pointer}
+.facts{grid-column:9/13}
+.facts div{padding:.85rem 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--soft);font-size:.95rem}
+.facts dd{font-size:1.1rem}
+
+/* ---------- 6. Chantier : un grand article, deux petits ---------- */
+.works{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(0,1fr);gap:3rem clamp(2rem,6vw,6rem)}
+.lead-work{grid-row:span 2}
+.works img{width:100%}
+.works h3{margin:1.1rem 0 .5rem}
+.lead-work h3{font-size:clamp(2rem,3.3vw,2.9rem);line-height:1.08;margin-top:1.4rem}
+.works p{max-width:37em}
+.works p+p{margin-top:.7rem}
+
+/* ---------- 7. Parcours ---------- */
+.path li{display:grid;grid-template-columns:9.5rem minmax(0,1fr) minmax(0,1.35fr);gap:.4rem 2rem;align-items:baseline;padding:1.7rem 0;border-top:1px solid var(--line)}
+.path span{color:var(--brick)}
+.path h3{font-size:clamp(2rem,3.6vw,3rem);line-height:1}
+.path p{max-width:36em}
+
+.path-title{margin:3.5rem 0 1.2rem;color:var(--brick)}
+.path h4{font:380 1.6rem/1.15 var(--serif);letter-spacing:-.022em}
+.path-past li{padding:1.3rem 0}
+
+/* ---------- 8. Compétences ---------- */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8rem clamp(1.5rem,4vw,4rem)}
+.skills-main{grid-column:1/-1;font-size:clamp(1.75rem,3.2vw,2.7rem);line-height:1.2;max-width:24em;text-wrap:pretty}
+.skills h3{color:var(--brick);margin-bottom:.3rem}
+
+/* ---------- 9. Écriture ---------- */
+.writing{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.writing blockquote{font-size:clamp(2.1rem,4.6vw,4rem);line-height:1.1;text-wrap:pretty}
+.writing p{margin-top:2rem;max-width:34em;font-size:1.15rem}
+
+/* ---------- 10. Contact ---------- */
+.contact{padding-top:clamp(6rem,11vw,10rem);overflow:hidden}
+.contact h2{font-size:clamp(3rem,7vw,6.4rem);line-height:.96;letter-spacing:-.04em}
+.contact .painting{margin-top:-4vw}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 3rem;padding:1.4rem 0;color:var(--soft)}
+
+/* ---------- 11. Petits écrans, puis préférence « moins d'animations » ---------- */
+@media (max-width:820px){
+  .nav{gap:0 1.4rem}
+  h1{white-space:normal}
+  .nav a:not(.nav-name,[href="#projet"],[href="#contact"]){display:none}
+  .hero-text,.section-head,.project-head,.works,.writing{grid-template-columns:minmax(0,1fr)}
+  .hero .painting{height:56%}
+  .desktop,.price,.facts{grid-column:1/-1}
+  .phone{grid-column:3/11}
+  .path li,.skills{grid-template-columns:minmax(0,1fr)}
+  .writing img{width:62%}
+  .contact .painting{margin-top:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
